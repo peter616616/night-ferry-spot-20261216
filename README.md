@@ -3,8 +3,8 @@
 A spot-the-difference voyage: the little ferry *S.S. Lumen* makes the same crossing twice, and something always changes between the two — find every changed detail before the fog (and the clock) closes in.
 
 [![make.fun bounty](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
-[![rank](https://make.fun/peter616616/night-ferry-spot-20261216/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
-[![reward](https://make.fun/peter616616/night-ferry-spot-20261216/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
+[![rank](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/peter616616/night-ferry-spot-20261216/rank.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400/leaderboard)
+[![reward](https://make.fun/badge/best-spot-the-difference-game-20261216-0400/peter616616/night-ferry-spot-20261216/reward.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
 
 ## How to play
 
