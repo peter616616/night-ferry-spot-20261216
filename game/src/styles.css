@@ -1,0 +1,111 @@
+/* Night Ferry: Twin Crossings — harbour-night chrome around the two pictures. */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(1100px 480px at 18% -8%, #1d4e5e 0%, transparent 60%),
+    radial-gradient(900px 520px at 88% -12%, #3a2c5e 0%, transparent 55%),
+    linear-gradient(180deg, #0a1626 0%, #0d2036 55%, #081222 100%);
+  color: #eef4f2;
+  min-height: 100vh;
+}
+#app { max-width: 1240px; margin: 0 auto; padding: 14px 18px 16px; position: relative; }
+
+/* ---------- header ---------- */
+#topbar { display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+#brand { display: flex; align-items: center; gap: 14px; }
+#brand-mark {
+  font-size: 34px; width: 60px; height: 60px; display: grid; place-items: center;
+  background: linear-gradient(150deg, #ffb84d, #ff7e5f); border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(255, 140, 80, .35);
+}
+h1 { margin: 0; font-size: 31px; letter-spacing: .2px; }
+#tagline { margin: 3px 0 0; color: #a9c4c9; font-size: 14.5px; }
+#remaining-pill {
+  display: flex; align-items: center; gap: 12px; flex: none;
+  background: linear-gradient(150deg, #ffd166, #ff9e4d); color: #33200a;
+  border-radius: 18px; padding: 8px 20px 8px 16px;
+  box-shadow: 0 10px 26px rgba(255, 170, 60, .35);
+}
+#remaining-number { font-size: 52px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+#remaining-label { font-size: 13px; font-weight: 700; line-height: 1.25; text-transform: uppercase; letter-spacing: .6px; }
+#remaining-pill.pop { animation: pill-pop .45s ease; }
+@keyframes pill-pop { 30% { transform: scale(1.09) rotate(-1deg); } }
+
+/* ---------- HUD ---------- */
+#hud { display: flex; align-items: stretch; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.hud-card {
+  background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: 12px; padding: 7px 14px; min-width: 108px;
+}
+.hud-name { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 1.1px; color: #8fb2ba; }
+.hud-card strong { font-size: 17px; font-variant-numeric: tabular-nums; }
+#hud-time.danger { color: #ff8f7d; }
+#hud-actions { margin-left: auto; display: flex; gap: 8px; align-items: center; }
+button {
+  font: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer;
+  color: #0d2036; background: linear-gradient(180deg, #ffe3a3, #ffc65c);
+  border: 0; border-radius: 11px; padding: 10px 16px;
+  box-shadow: 0 4px 14px rgba(255, 190, 80, .28);
+}
+button:hover:not(:disabled) { filter: brightness(1.06); }
+button:active:not(:disabled) { transform: translateY(1px); }
+button:disabled { opacity: .45; cursor: default; }
+#btn-restart, #btn-sound { background: rgba(255, 255, 255, .1); color: #eef4f2; box-shadow: none; border: 1px solid rgba(255,255,255,.16); }
+#time-track { height: 7px; border-radius: 99px; background: rgba(255,255,255,.1); margin-top: 10px; overflow: hidden; }
+#time-fill { height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(90deg, #2fd4b6, #ffd166); transition: width .3s linear; }
+#time-fill.danger { background: linear-gradient(90deg, #ff7e5f, #ff4d6d); }
+
+/* ---------- panels ---------- */
+#panels { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
+.panel-card { margin: 0; flex: 1 1 0; }
+.panel-card figcaption { display: flex; justify-content: space-between; align-items: baseline; padding: 0 4px 6px; }
+.panel-tag { font-weight: 800; font-size: 15px; letter-spacing: .4px; color: #ffd166; text-transform: uppercase; }
+.panel-tag.twin { color: #7de8d4; }
+.panel-note { color: #8fb2ba; font-size: 12.5px; }
+canvas {
+  display: block; width: 100%; height: auto; border-radius: 14px; cursor: crosshair;
+  border: 3px solid rgba(255, 255, 255, .16);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, .45);
+  background: #123;
+}
+canvas:focus-visible { outline: 3px solid #ffd166; outline-offset: 2px; }
+canvas.shake { animation: shake .38s ease; }
+@keyframes shake { 20% { transform: translateX(-6px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } }
+#versus { font-size: 26px; color: #ffd166; flex: none; }
+
+/* ---------- footer ---------- */
+#footer { display: flex; align-items: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
+#message { margin: 0; font-size: 15.5px; font-weight: 600; min-height: 22px; }
+#message.good { color: #7de8d4; }
+#message.bad { color: #ff9d8a; }
+#keys { margin: 0; color: #8fb2ba; font-size: 12.5px; }
+#level-dots { margin-left: auto; display: flex; gap: 7px; }
+#level-dots button {
+  width: 34px; height: 34px; padding: 0; border-radius: 50%; font-size: 14px;
+  background: rgba(255,255,255,.1); color: #cfe3e6; box-shadow: none; border: 1px solid rgba(255,255,255,.18);
+}
+#level-dots button.current { background: linear-gradient(180deg, #ffe3a3, #ffc65c); color: #33200a; }
+#level-dots button.cleared { border-color: #2fd4b6; color: #7de8d4; }
+
+/* ---------- completion overlay ---------- */
+#overlay {
+  position: fixed; inset: 0; display: grid; place-items: center; z-index: 5;
+  background: rgba(5, 12, 24, .48); backdrop-filter: blur(1.5px);
+}
+#overlay[hidden] { display: none; }
+#overlay-card {
+  background: linear-gradient(165deg, #173a55, #10283f); border: 1px solid rgba(255,255,255,.18);
+  border-radius: 22px; padding: 30px 42px; text-align: center; max-width: 480px;
+  box-shadow: 0 28px 70px rgba(0,0,0,.55); animation: card-in .35s ease;
+}
+@keyframes card-in { from { transform: translateY(16px) scale(.96); opacity: 0; } }
+#overlay-stars { font-size: 40px; color: #ffd166; letter-spacing: 8px; text-shadow: 0 4px 18px rgba(255, 200, 80, .5); }
+#overlay-title { margin: 6px 0 4px; font-size: 28px; }
+#overlay-text { color: #b9d2d8; margin: 0 0 14px; font-size: 15px; line-height: 1.5; }
+#overlay-stats { display: flex; gap: 10px; justify-content: center; margin-bottom: 18px; }
+#overlay-stats div { background: rgba(255,255,255,.07); border-radius: 12px; padding: 8px 16px; }
+#overlay-stats span { display: block; font-size: 10.5px; text-transform: uppercase; letter-spacing: 1px; color: #8fb2ba; }
+#overlay-stats strong { font-size: 19px; }
+#btn-next { font-size: 16.5px; padding: 12px 26px; border-radius: 13px; }

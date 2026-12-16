@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Ferry: Twin Crossings — Spot the Difference</title>
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true">⛴</div>
+      <div>
+        <h1>Night Ferry: Twin Crossings</h1>
+        <p id="tagline">One ferry, two crossings. Find every detail that changed between them.</p>
+      </div>
+    </div>
+    <div id="remaining-pill" aria-live="polite">
+      <span id="remaining-number">7</span>
+      <span id="remaining-label">differences<br>still to find</span>
+    </div>
+  </header>
+
+  <section id="hud" aria-label="Game status">
+    <div class="hud-card"><span class="hud-name">Crossing</span><strong id="hud-level">1 of 4 · Departure Pier</strong></div>
+    <div class="hud-card"><span class="hud-name">Found</span><strong id="hud-found">0 / 7</strong></div>
+    <div class="hud-card"><span class="hud-name">Time left</span><strong id="hud-time">3:00</strong></div>
+    <div class="hud-card"><span class="hud-name">Score</span><strong id="hud-score">0</strong></div>
+    <div class="hud-card"><span class="hud-name">Streak</span><strong id="hud-streak">—</strong></div>
+    <div id="hud-actions">
+      <button id="btn-hint" type="button">💡 Hint <span id="hint-count">(3)</span></button>
+      <button id="btn-restart" type="button">↺ Restart</button>
+      <button id="btn-sound" type="button" aria-pressed="true">🔊 Sound</button>
+    </div>
+  </section>
+
+  <div id="time-track" aria-hidden="true"><div id="time-fill"></div></div>
+
+  <section id="panels">
+    <figure class="panel-card">
+      <figcaption><span class="panel-tag">First crossing</span><span class="panel-note">click a changed detail</span></figcaption>
+      <canvas id="panel-left" width="560" height="400" tabindex="0" aria-label="First crossing picture. Use arrow keys to move the reticle and Enter to mark a difference."></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">⇄</div>
+    <figure class="panel-card">
+      <figcaption><span class="panel-tag twin">Twin crossing</span><span class="panel-note">…or click it here</span></figcaption>
+      <canvas id="panel-right" width="560" height="400" tabindex="0" aria-label="Twin crossing picture. Use arrow keys to move the reticle and Enter to mark a difference."></canvas>
+    </figure>
+  </section>
+
+  <footer id="footer">
+    <p id="message" aria-live="polite">Compare the two crossings. Click any detail that is not the same in both.</p>
+    <p id="keys">Mouse: click either picture &nbsp;·&nbsp; Keys: ← ↑ ↓ → move reticle, <b>Enter</b> mark, <b>Tab</b> switch picture, <b>H</b> hint, <b>R</b> restart</p>
+    <nav id="level-dots" aria-label="Crossings"></nav>
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+      <div id="overlay-stars" aria-hidden="true">★★★</div>
+      <h2 id="overlay-title">Crossing complete!</h2>
+      <p id="overlay-text"></p>
+      <div id="overlay-stats"></div>
+      <button id="btn-next" type="button">Next crossing →</button>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
